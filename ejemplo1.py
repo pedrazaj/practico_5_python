@@ -37,18 +37,20 @@ def agregar_alumno():
     apellido = input("APELLIDO : ")
     dni = input("DNI: ")
     tutor = input("NOMBRE Y APELLIDO DEL TUTOR : ")
-    entrada = input("NOTAS SEPARADAS POR COMAS (ej. 8, 9, 10) :")
+
+    # Ingreso y validación de notas
+    entrada = input("NOTAS SEPARADAS POR COMAS (ej. 8,9,10): ")
     partes = entrada.split(",")
     notas = []
     for n in partes:
-        if n!= "":
+        if n != "":
             try:
                 numero = int(n)
                 notas.append(numero)
             except ValueError:
-                print("ERROR: UNA DE LAS NOTAS NO ES UN NUMERO")
+                print("ERROR: UNA DE LAS NOTAS NO ES UN NÚMERO")
                 return
-            
+
     faltas = pedir_entero("CANTIDAD DE FALTAS : ")
     amonestaciones = pedir_entero("CANTIDAD DE AMONESTACIONES : ")
 
@@ -57,6 +59,7 @@ def agregar_alumno():
         "Apellido": apellido,
         "DNI": dni,
         "Tutor": tutor,
+        "Notas": notas,   # <-- aquí se guardan las notas
         "Faltas": faltas,
         "Amonestaciones": amonestaciones,
         "Estado": "Activo"
@@ -79,7 +82,7 @@ def modificar_alumno():
         print("ERROR : CAMPO INVÁLIDO.")
         return
     
-    if campo == "Notas":   # <-- corregido, sin espacio
+    if campo == "Notas":  
         entrada = input("NUEVAS NOTAS SEPARADAS POR COMAS : ")
         partes = entrada.split(",")
         notas = []
