@@ -22,11 +22,11 @@ def pedir_entero(mensaje):
             print("ERROR: DEBE INGRESAR UN NÚMERO ENTERO.")
 
 def pedir_lista_enteros(mensaje):
-    """Solicita una lista de enteros separados por comas."""
+     
     while True:
         entrada = input(mensaje)
         try:
-            # Convertimos cada parte directamente a entero
+     
             return [int(n) for n in entrada.split(",") if n != ""]
         except ValueError:
             print("ERROR : DEBE INGRESAR SOLO NÚMEROS SEPARADOS POR COMAS.")
@@ -38,7 +38,7 @@ def agregar_alumno():
     dni = input("DNI: ")
     tutor = input("NOMBRE Y APELLIDO DEL TUTOR : ")
 
-    # Ingreso y validación de notas
+    
     entrada = input("NOTAS SEPARADAS POR COMAS (ej. 8,9,10): ")
     partes = entrada.split(",")
     notas = []
@@ -59,7 +59,7 @@ def agregar_alumno():
         "Apellido": apellido,
         "DNI": dni,
         "Tutor": tutor,
-        "Notas": notas,   # <-- aquí se guardan las notas
+        "Notas": notas,   
         "Faltas": faltas,
         "Amonestaciones": amonestaciones,
         "Estado": "Activo"
@@ -154,5 +154,4 @@ def menu():
         else:
             print("\n...OPCIÓN INVÁLIDA...")
 
-# ------------------ Ejecución ------------------
 menu()
